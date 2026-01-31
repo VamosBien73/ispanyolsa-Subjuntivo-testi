@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VaBien Akademi - İspanyolca Testi</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e1e2e 0%, #2d2d44 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: white;
+            text-align: center;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: rgba(255,255,255,0.9);
+            font-size: 1.2rem;
+        }
+        
+        .timer-section {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(10px);
+        }
+        
+        .timer {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #fbbf24;
+        }
+        
+        .score {
+            font-size: 1.5rem;
+            color: #10b981;
+        }
+        
+        .section {
+            background: rgba(255,255,255,0.05);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            color: #8b5cf6;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #8b5cf6;
+        }
+        
+        .rule-box {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            color: #1e1e2e;
+            font-weight: 500;
+        }
+        
+        .question {
+            background: rgba(255,255,255,0.08);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .question:hover {
+            background: rgba(255,255,255,0.12);
+            transform: translateX(5px);
+        }
+        
+        .question-text {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            color: #e0e0e0;
+        }
+        
+        .question-number {
+            color: #8b5cf6;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .options {
+            display: grid;
+            gap: 10px;
+        }
+        
+        .option {
+            background: rgba(255,255,255,0.05);
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .option:hover {
+            background: rgba(139, 92, 246, 0.2);
+            border-color: #8b5cf6;
+        }
+        
+        .option.selected {
+            background: rgba(99, 102, 241, 0.3);
+            border-color: #6366f1;
+        }
+        
+        .option.correct {
+            background: rgba(16, 185, 129, 0.4) !important;
+            border-color: #10b981 !important;
+            animation: correctPulse 0.5s ease;
+            color: #fff;
+            font-weight: bold;
+        }
+        
+        .option.incorrect {
+            background: rgba(239, 68, 68, 0.4) !important;
+            border-color: #ef4444 !important;
+            animation: incorrectShake 0.5s ease;
+            color: #fff;
+            font-weight: bold;
+        }
+        
+        .input-answer {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 2px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.05);
+            color: #e0e0e0;
+            font-size: 1rem;
+        }
+        
+        .input-answer:focus {
+            outline: none;
+            border-color: #8b5cf6;
+        }
+        
+        .explanation {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            background: rgba(99, 102, 241, 0.2);
+            border-left: 4px solid #6366f1;
+            display: none;
+        }
+        
+        .explanation.show {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+        
+        .explanation.correct-explanation {
+            background: rgba(16, 185, 129, 0.2);
+            border-left: 4px solid #10b981;
+        }
+        
+        .explanation.incorrect-explanation {
+            background: rgba(239, 68, 68, 0.2);
+            border-left: 4px solid #ef4444;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: block;
+            margin: 30px auto;
+            box-shadow: 0 5px 15px rgba(16, 185, 129, 0.3);
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4);
+        }
+        
+        .reset-btn {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-left: 10px;
+        }
+        
+        .results {
+            background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            display: none;
+            margin-top: 30px;
+        }
+        
+        .results.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .results h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .results-detail {
+            font-size: 1.3rem;
+            margin: 10px 0;
+        }
+        
+        @keyframes correctPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+        
+        @keyframes incorrectShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .warning {
+            background: rgba(239, 68, 68, 0.2);
+            border: 2px solid #ef4444;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .warning.show {
+            display: block;
+        }
+        
+        @media (max-width: 768px) {
+            .timer-section {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .logo {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">🎓 VaBien Akademi</div>
+            <div class="subtitle">İspanyolca Dilbilgisi Testi - SER, ESTAR, HAY, Superlativo</div>
+        </div>
+        
+        <div class="timer-section">
+            <div>
+                <i class="fas fa-clock"></i>
+                <span class="timer" id="timer">45:00</span>
+            </div>
+            <div class="score">
+                <i class="fas fa-star"></i>
+                Puan: <span id="score">0</span>/100
+            </div>
+            <div>
+                <button class="reset-btn" onclick="resetTest()">
+                    <i class="fas fa-redo"></i> Testi Sıfırla
+                </button>
+            </div>
+        </div>
+        
+        <div class="warning" id="warning"></div>
+        
+        <!-- BÖLÜM 1: SER + Adjetivo / Sustantivo -->
+        <div class="section">
+            <h2 class="section-title">📚 Bölüm 1: SER + Adjetivo / Sustantivo (20 puan)</h2>
+            <div class="rule-box">
+                <strong>KURAL:</strong> SER fiili kalıcı özellikleri, milliyetleri, meslekleri ve tanımlamaları ifade eder. 
+                SER + Adjetivo (Perú es muy bonito) | SER + Sustantivo (México es un país muy turístico)
+            </div>
+            
+            <div class="question" data-question="1">
+                <div class="question-text">
+                    <span class="question-number">1.</span>
+                    Los peruanos ___ muy amables.
+                </div>
+                <div class="options">
+                    <div class="option" data-answer="son">son</div>
+                    <div class="option" data-answer="están">están</div>
+                    <div class="option" data-answer="hay">hay</div>
+                    <div class="option" data-answer="es">es</div>
+                </div>
+                <div class="explanation">
+                    <strong>Doğru Cevap:</strong> son<br>
+                    <strong>Açıklama:</strong> "Amables" kalıcı bir özelliktir ve çoğul özne için SER fiilinin çoğul formu "son" kullanılır.
+                </div>
+            </div>
+            
+            <div class="question" data-question="2">
+                <div class="question-text">
+                    <span class="question-number">2.</span>
+                    México ___ un país muy turístico.
+                </div>
+                <div class="options">
+                    <div class="option" data-answer="es">es</div>
+                    <div class="option" data-answer="está">está</div>
+                    <div class="option" data-answer="son">son</div>
+                    <div class="option" data-answer="hay">hay</div>
+                </div>
+                <div class="explanation">
+                    <strong>Doğru Cevap:</strong> es<br>
+                    <strong>Açıklama:</strong> Bir ülkenin tanımı yapılırken SER + sustantivo kullanılır. "México" tekil olduğu için "es" kullanılır.
+                </div>
+            </div>
+            
+            <div class="question" data-question="3">
+                <div class="question-text">
+                    <span class="question-number">3.</span>
+                    Las rancheras ___ canciones típicas de México.
+                </div>
+                <div class="options">
+                    <div class="option" data-answer="son">son</div>
+                    <div class="option" data-answer="están">están</div>
+                    <div class="option" data-answer="es">es</div>
+                    <div class="option" data-answer="hay">hay</div>
+                </div>
+                <div class="explanation">
+                    <strong>Doğru Cevap:</strong> son<br>
+                    <strong>Açıklama:</strong> Tanımlama yapılırken SER kullanılır. "Las rancheras" çoğul olduğu için "son" kullanılır.
+                </div>
+            </div>
+            
+            <div class="question" data-question="4">
+                <div class="question-text">
+                    <span class="question-number">4.</span>
+                    Mi hermana ___ profesora de español.
+                </div>
+                <div class="options">
+                    <div class="option" data-answer="es">es</div>
+                    <div class="option" data-answer="está">está</div>
+                    <div class="option" data-answer="son">son</div>
+                    <div class="option" data-answer="hay">hay</div>
+                </div>
+                <div class="explanation">
+                    <strong>Doğru Cevap:</strong> es<br>
+                    <strong>Açıklama:</strong> Meslek belirtirken SER fiili kullanılır. "Mi hermana" tekil olduğu için "es" kullanılır.
+                </div>
+            </div>
+            
+            <div class="question" data-question="5">
+                <div class="question-text">
+                    <span class="question-number">5.</span>
+                    Nosotros ___ estudiantes de la universidad.
+                </div>
+                <div class="options">
+                    <div class="option" data-answer="somos">somos</div>
+                    <div class="option" data-answer="estamos">estamos</div>
+                    <div class="option" data-answer="son">son</div>
+                    <div class="option" data-answer="hay">hay</div>
+                </div>
+                <div class="explanation">
+                    <strong>Doğru Cevap:</strong> somos<br>
+                    <strong>Açıklama:</strong> "Nosotros" öznesi için SER fiilinin çekimi "somos"tur. Öğrenci olmak kalıcı bir durumdur.
+                </div>
+            </div>
+        </div>
+        
+        <!-- BÖLÜM 2: ESTAR - Ubicación -->
+        <div class="section">
+            <h2 class="section-title">📍 Bölüm 2: ESTAR - Konum Belirtme (15 puan)</h2>
+            <div class="rule-box">
+                <strong>KURAL:</strong> ESTAR fiili konum/yer bildirmek için kullanılır.
+                Örnek: Tikal está en Guatemala. / Las islas Galápagos están en Ecuador.
+            </div>
+            
+            <div class="question" data-question="6">
+                <div class="question-text">
+                    <span class="question-number">6.</span>
+                    Tikal ___ en Guatemala.
+                </div>
+                <div class="options">
+                    <div class="option" data-answer="está">está</div>
+                    <div class="option" data-answer="es">es</div>
+                    <div class="option" data-answer="están">están</div>
+                    <div class="option" data-answer="hay">hay</div>
+                </div>
+                <div class="explanation">
+                    <strong>Doğru Cevap:</strong> está<br>
+                    <strong>Açıklama:</strong> Konum belirtirken ESTAR kullanılır. "Tikal" tekil olduğu için "está" kullanılır.
+                </div>
+            </div>
+            
+            <div class="question" data-question="7">
+                <div class="question-text">
+                    <span class="question-number">7.</span>
+                    Las islas Galápagos ___ en Ecuador.
+                </div>
+                <div class="options">
+                    <div class="option" data-answer="están">están</div>
+                    <div class="option" data-answer="está">está</div>
+                    <div class="option" data-answer="son">son</div>
+                    <div class="option" data-answer="es">es</div>
+                </div>
+                <div class="explanation">
+                    <strong>Doğru Cevap:</strong> están<br>
+                    <strong>Açıklama:</strong> "Las islas" çoğul olduğu için ESTAR fiilinin çoğul formu "están" kullanılır.
+                </div>
+            </div>
+            
+            <div class="question" data-question="8">
+                <div class="question-text">
+                    <span class="question-number">8.</span>
+                    ¿Dónde ___ tu casa?
+                </div>
+                <div class="options">
+                    <div class="option" data-answer="está">está</div>
+                    <div class="option" data-answer="es">es</div>
+                    <div class="option" data-answer="están">están</div>
+                    <div class="option" data-answer="hay">hay</div>
+                </div>
+                <div class="explanation">
+                    <strong>Doğru Cevap:</strong> está<br>
+                    <strong>Açıklama:</strong> "¿Dónde?" sorusu konum sorar, bu yüzden ESTAR kullanılır. "Tu casa" tekil olduğu için "está".
+                </div>
+            </div>
+            
+            <div class="question" data-question="9">
+                <div class="question-text">
+                    <span class="question-number">9.</span>
+                    Nosotros ___ en la biblioteca ahora.
+                </div>
+                <div class="options">
+                    <div class="option" data-answer="estamos">estamos</div>
+                    <div class="option" data-answer="somos">somos</div>
+                    <div class="option" data-answer="están">están</div>
+                    <div class="option" data-answer="hay">hay</div>
+                </div>
+                <div class="explanation">
+                    <strong>Doğru Cevap:</strong> estamos<br>
+                    <strong>Açıklama:</strong> "Nosotros" öznesi için ESTAR fiilinin çekimi "estamos"tur. Konum belirtiliyor.
+                </div>
+            </div>
+            
+            <div class="question" data-question="10">
+                <div class="question-text">
+                    <span class="question-number">10.</span>
+                    Madrid ___ en el centro de España.
+                </div>
+                <div class="options">
+                    <div class="option" data-answer="está">está</div>
+                    <div class="option" data-answer="es">es</div>
+                    <div class="option" data-answer="están">están</div>
+                    <div class="option" data-answer="hay">hay</div>
+                </div>
+                <div class="explanation">
+                    <strong>Doğru Cevap:</strong> está<br>
+                    <strong>Açıklama:</strong> Coğrafi konum belirtirken ESTAR kullanılır.
+                </div>
+            </div>
+        </div>
+        
+        <!-- BÖLÜM 3: HAY - Varlık Bildirme -->
+        <div class="section">
+            <h2 class="section-title">✨ Bölüm 3: HAY - Varlık Bildirme (20 puan)</h2>
+            <div class="rule-box">
+                <strong>KURAL:</strong> HAY, "var" anlamında kullanılır ve değişmez bir formdur (tekil/çoğul aynı).
+                HAY asla belirli artikel (el, la, los, las) ile kullanılmaz!
+                Örnek: En Barcelona hay un estadio. / En Chile hay muchas montañas.
+            </div>
+            
+            <div class="question" data-question="11">
+                <div class="question-text">
+                    <span class="question-number">11.</span>
+                    En Barcelona ___ un estadio de fútbol muy grande.
+                </div>
+                <div class="options">
+                    <div class="option" data-answer="hay">hay</div>
+                    <div class="option" data-answer="está">está</div>
+                    <div class="option" data-answer="es">es</div>
+                    <div class="option" data-answer="tienen">tienen</div>
+                </div>
+                <div class="explanation">
+                    <strong>Doğru Cevap:</strong> hay<br>
+                    <strong>Açıklama:</strong> Varlık bildirirken HAY kullanılır. "Un estadio" belirsiz artikeldir.
+                </div>
+            </div>
+            
+            <div class="question" data-question="12">
+                <div class="question-text">
+                    <span class="question-number">12.</span>
+                    En Paraguay ___ dos lenguas oficiales.
+                </div>
+                <div class="options">
+                    <div class="option" data-answer="hay">hay</div>
+                    <div class="option" data-answer="están">están</div>
+                    <div class="option" data-answer="son">son</div>
+                    <div class="option" data-answer="tiene">tiene</div>
+                </div>
+                <div class="explanation">
+                    <strong>Doğru Cevap:</strong> hay<br>
+                    <strong>Açıklama:</strong> HAY tekil ve çoğul için aynı formdadır. "Dos lenguas" çoğul olsa da "hay" kullanılır.
+                </div>
+            </div>
+            
+            <div class="question" data-question="13">
+                <div class="question-text">
+                    <span class="question-number">13.</span>
+                    En España no ___ petróleo.
+                </div>
+                <div class="options">
+                    <div class="option" data-answer="hay">hay</div>
+                    <div class="option" data-answer="está">está</div>
+                    <div class="option" data-answer="es">es</div>
+                    <div class="option" data-answer="tiene">tiene</div>
+                </div>
+                <div class="explanation">
+                    <strong>Doğru Cevap:</strong> hay<br>
+                    <strong>Açıklama:</strong> Olumsuz cümlede de HAY kullanılır: "no hay".
+                </div>
+            </div>
+            
+            <div class="question" data-question="14">
+                <div class="question-text">
+                    <span class="question-number">14.</span>
+                    Hangisi YANLIŞ kullanımdır?
+                </div>
+                <div class="options">
+                    <div class="option" data-answer="Hay el estadio">Hay el estadio</div>
+                    <div class="option" data-answer="Hay un estadio">Hay un estadio</div>
+                    <div class="option" data-answer="Hay muchos parques">Hay muchos parques</div>
+                    <div class="option" data-answer="Hay dos lenguas">Hay dos lenguas</div>
+                </div>
+                <div class="explanation">
+                    <strong>Doğru Cevap:</strong> Hay el estadio<br>
+                    <strong>Açıklama:</strong> HAY asla belirli artikel (el, la, los, las) ile kullanılmaz! Doğrusu: "Está el estadio" veya "Hay un estadio".
+                </div>
+            </div>
+            
+            <div class="question" data-question="15">
+                <div class="question-text">
+                    <span class="question-number">15.</span>
+                    ¿Cuántos estudiantes ___ en la clase?
+                </div>
+                <div class="options">
+                    <div class="option" data-answer="hay">hay</div>
+                    <div class="option" data-answer="están">están</div>
+                    <div class="option" data-answer="son">son</div>
+                    <div class="option" data-answer="tiene">tiene</div>
+                </div>
+                <div class="explanation">
+                    <strong>Doğru Cevap:</strong> hay<br>
+                    <strong>Açıklama:</strong> "¿Cuántos?" ile sayı sorulduğunda varlık bildiren HAY kullanılır.
+                </div>
+            </div>
+            
+            <div class="question" data-question="16">
+                <div class="question-text">
+                    <span class="question-number">16.</span>
+                    En esta región ___ mucho café.
+                </div>
+                <div class="options">
+                    <div class="option" data-answer="hay">hay</div>
+                    <div class="option" data-answer="está">está</div>
+                    <div class="option" data-answer="es">es</div>
+                    <div class="option" data-answer="tiene">tiene</div>
+                </div>
+                <div class="explanation">
+                    <strong>Doğru Cevap:</strong> hay<br>
+                    <strong>Açıklama:</strong> "Mucho" ile birlikte varlık bildirirken HAY kullanılır.
+                </div>
+            </div>
+        </div>
+        
+        <!-- BÖLÜM 4: Superlativo -->
+        <div class="section">
+            <h2 class="section-title">🏆 Bölüm 4: El Superlativo (20 puan)</h2>
+            <div class="rule-box">
+                <strong>KURAL:</strong> Superlativo (en üstünlük derecesi): el/la/los/las + más/menos + adjetivo + de
+                Örnek: El Prado es el museo más famoso de Madrid. / El Nilo es el río más largo del mundo.
+            </div>
+            
+            <div class="question" data-question="17">
+                <div class="question-text">
+                    <span class="question-number">17.</span>
+                    El Prado es ___ museo más famoso de Madrid.
+                </div>
+                <div class="options">
+                    <div class="option" data-answer="el">el</div>
+                    <div class="option" data-answer="un">un</div>
+                    <div class="option" data-answer="la">la</div>
+                    <div class="option" data-answer="lo">lo</div>
+                </div>
+                <div class="explanation">
+                    <strong>Doğru Cevap:</strong> el<br>
+                    <strong>Açıklama:</strong> Superlativo yapısında belirli artikel kullanılır. "Museo" eril olduğu için "el" kullanılır.
+                </div>
+            </div>
+            
+            <div class="question" data-question="18">
+                <div class="question-text">
+                    <span class="question-number">18.</span>
+                    El Everest y el K2 son ___ montañas más altas del mundo.
+                </div>
+                <div class="options">
+                    <div class="option" data-answer="las">las</div>
+                    <div class="option" data-answer="los">los</div>
+                    <div class="option" data-answer="la">la</div>
+                    <div class="option" data-answer="el">el</div>
+                </div>
+                <div class="explanation">
+                    <strong>Doğru Cevap:</strong> las<br>
+                    <strong>Açıklama:</strong> "Montañas" dişil ve çoğul olduğu için "las" kullanılır.
+                </div>
+            </div>
+            
+            <div class="question" data-question="19">
+                <div class="question-text">
+                    <span class="question-number">19.</span>
+                    Asunción es la ciudad ___ grande de Paraguay.
+                </div>
+                <div class="options">
+                    <div class="option" data-answer="más">más</div>
+                    <div class="option" data-answer="muy">muy</div>
+                    <div class="option" data-answer="mucho">mucho</div>
+                    <div class="option" data-answer="mayor">mayor</div>
+                </div>
+                <div class="explanation">
+                    <strong>Doğru Cevap:</strong> más<br>
+                    <strong>Açıklama:</strong> Superlativo yapısında "más" kullanılır. "Muy" sadece sıfatları güçlendirir.
+                </div>
+            </div>
+            
+            <div class="question" data-question="20">
+                <div class="question-text">
+                    <span class="question-number">20.</span>
+                    El Nilo y el Amazonas son los ríos más largos ___ mundo.
+                </div>
+                <div class="options">
+                    <div class="option" data-answer="del">del</div>
+                    <div class="option" data-answer="de">de</div>
+                    <div class="option" data-answer="en el">en el</div>
+                    <div class="option" data-answer="al">al</div>
+                </div>
+                <div class="explanation">
+                    <strong>Doğru Cevap:</strong> del<br>
+                    <strong>Açıklama:</strong> Superlativo yapısında "de + el = del" birleşimi kullanılır.
+                </div>
+            </div>
+            
+            <div class="question" data-question="21">
+                <div class="question-text">
+                    <span class="question-number">21.</span>
+                    Esta es ___ película menos interesante del año.
+                </div>
+                <div class="options">
+                    <div class="option" data-answer="la">la</div>
+                    <div class="option" data-answer="el">el</div>
+                    <div class="option" data-answer="una">una</div>
+                    <div class="option" data-answer="lo">lo</div>
+                </div>
+                <div class="explanation">
+                    <strong>Doğru Cevap:</strong> la<br>
+                    <strong>Açıklama:</strong> "Película" dişil olduğu için "la" kullanılır. "Menos" ile de superlativo yapılabilir.
+                </div>
+            </div>
+        </div>
+        
+        <!-- BÖLÜM 5: Cuantificadores (MUCHO/MUY) -->
+        <div class="section">
+            <h2 class="section-title">📊 Bölüm 5: Cuantificadores - MUCHO/MUY (15 puan)</h2>
+            <div class="rule-box">
+                <strong>KURAL:</strong> MUY + Adjetivo (muy grande) | MUCHO + Sustantivo (mucho café) | Verbo + MUCHO (llueve mucho)
+                MUCHO değişir: mucho/mucha/muchos/muchas | MUY değişmez!
+            </div>
+            
+            <div class="question" data-question="22">
+                <div class="question-text">
+                    <span class="question-number">22.</span>
+                    El lago Maracaibo es ___ grande.
+                </div>
+                <div class="options">
+                    <div class="option" data-answer="muy">muy</div>
+                    <div class="option" data-answer="mucho">mucho</div>
+                    <div class="option" data-answer="muchos">muchos</div>
+                    <div class="option" data-answer="mucha">mucha</div>
+                </div>
+                <div class="explanation">
+                    <strong>Doğru Cevap:</strong> muy<br>
+                    <strong>Açıklama:</strong> Sıfatlardan önce MUY kullanılır. "Grande" bir sıfattır.
+                </div>
+            </div>
+            
+            <div class="question" data-question="23">
+                <div class="question-text">
+                    <span class="question-number">23.</span>
+                    En esta región hay ___ café.
+                </div>
+                <div class="options">
+                    <div class="option" data-answer="mucho">mucho</div>
+                    <div class="option" data-answer="muy">muy</div>
+                    <div class="option" data-answer="muchos">muchos</div>
+                    <div class="option" data-answer="mucha">mucha</div>
+                </div>
+                <div class="explanation">
+                    <strong>Doğru Cevap:</strong> mucho<br>
+                    <strong>Açıklama:</strong> İsimlerden önce MUCHO kullanılır. "Café" eril tekil olduğu için "mucho".
+                </div>
+            </div>
+            
+            <div class="question" data-question="24">
+                <div class="question-text">
+                    <span class="question-number">24.</span>
+                    En España hay ___ tipos de queso.
+                </div>
+                <div class="options">
+                    <div class="option" data-answer="muchos">muchos</div>
+                    <div class="option" data-answer="mucho">mucho</div>
+                    <div class="option" data-answer="muy">muy</div>
+                    <div class="option" data-answer="muchas">muchas</div>
+                </div>
+                <div class="explanation">
+                    <strong>Doğru Cevap:</strong> muchos<br>
+                    <strong>Açıklama:</strong> "Tipos" eril çoğul olduğu için "muchos" kullanılır.
+                </div>
+            </div>
+            
+            <div class="question" data-question="25">
+                <div class="question-text">
+                    <span class="question-number">25.</span>
+                    En el sur de Argentina llueve ___.
+                </div>
+                <div class="options">
+                    <div class="option" data-answer="mucho">mucho</div>
+                    <div class="option" data-answer="muy">muy</div>
+                    <div class="option" data-answer="muchos">muchos</div>
+                    <div class="option" data-answer="mucha">mucha</div>
+                </div>
+                <div class="explanation">
+                    <strong>Doğru Cevap:</strong> mucho<br>
+                    <strong>Açıklama:</strong> Fiillerden sonra MUCHO kullanılır ve değişmez.
+                </div>
+            </div>
+            
+            <div class="question" data-question="26">
+                <div class="question-text">
+                    <span class="question-number">26.</span>
+                    Las selvas de Venezuela son ___ húmedas.
+                </div>
+                <div class="options">
+                    <div class="option" data-answer="muy">muy</div>
+                    <div class="option" data-answer="mucho">mucho</div>
+                    <div class="option" data-answer="muchas">muchas</div>
+                    <div class="option" data-answer="mucha">mucha</div>
+                </div>
+                <div class="explanation">
+                    <strong>Doğru Cevap:</strong> muy<br>
+                    <strong>Açıklama:</strong> "Húmedas" bir sıfattır, bu yüzden MUY kullanılır.
+                </div>
+            </div>
+        </div>
+        
+        <!-- BÖLÜM 6: Preguntar y Responder (QUÉ, CUÁL, DÓNDE, CÓMO, CUÁNTOS) -->
+        <div class="section">
+            <h2 class="section-title">❓ Bölüm 6: Soru Kelimeleri (10 puan)</h2>
+            <div class="rule-box">
+                <strong>KURAL:</strong> QUÉ (tanımlamak için) | CUÁL/CUÁLES (seçim yapmak için) | 
+                DÓNDE (yer) | CÓMO (nasıl) | CUÁNTOS/CUÁNTAS (sayı)
+            </div>
+            
+            <div class="question" data-question="27">
+                <div class="question-text">
+                    <span class="question-number">27.</span>
+                    ¿___ es el mate? - Una infusión.
+                </div>
+                <div class="options">
+                    <div class="option" data-answer="Qué">Qué</div>
+                    <div class="option" data-answer="Cuál">Cuál</div>
+                    <div class="option" data-answer="Dónde">Dónde</div>
+                    <div class="option" data-answer="Cómo">Cómo</div>
+                </div>
+                <div class="explanation">
+                    <strong>Doğru Cevap:</strong> Qué<br>
+                    <strong>Açıklama:</strong> Tanım sorulduğunda QUÉ kullanılır.
+                </div>
+            </div>
+            
+            <div class="question" data-question="28">
+                <div class="question-text">
+                    <span class="question-number">28.</span>
+                    ¿___ está Panamá? - En Centroamérica.
+                </div>
+                <div class="options">
+                    <div class="option" data-answer="Dónde">Dónde</div>
+                    <div class="option" data-answer="Qué">Qué</div>
+                    <div class="option" data-answer="Cuál">Cuál</div>
+                    <div class="option" data-answer="Cómo">Cómo</div>
+                </div>
+                <div class="explanation">
+                    <strong>Doğru Cevap:</strong> Dónde<br>
+                    <strong>Açıklama:</strong> Yer sorulduğunda DÓNDE kullanılır.
+                </div>
+            </div>
+            
+            <div class="question" data-question="29">
+                <div class="question-text">
+                    <span class="question-number">29.</span>
+                    ¿___ habitantes hay en España? - 47 millones.
+                </div>
+                <div class="options">
+                    <div class="option" data-answer="Cuántos">Cuántos</div>
+                    <div class="option" data-answer="Cuántas">Cuántas</div>
+                    <div class="option" data-answer="Qué">Qué</div>
+                    <div class="option" data-answer="Cuál">Cuál</div>
+                </div>
+                <div class="explanation">
+                    <strong>Doğru Cevap:</strong> Cuántos<br>
+                    <strong>Açıklama:</strong> Sayı sorulduğunda CUÁNTOS/CUÁNTAS kullanılır. "Habitantes" eril olduğu için "Cuántos".
+                </div>
+            </div>
+            
+            <div class="question" data-question="30">
+                <div class="question-text">
+                    <span class="question-number">30.</span>
+                    ¿___ es la capital de Venezuela? - Caracas.
+                </div>
+                <div class="options">
+                    <div class="option" data-answer="Cuál">Cuál</div>
+                    <div class="option" data-answer="Qué">Qué</div>
+                    <div class="option" data-answer="Dónde">Dónde</div>
+                    <div class="option" data-answer="Cómo">Cómo</div>
+                </div>
+                <div class="explanation">
+                    <strong>Doğru Cevap:</strong> Cuál<br>
+                    <strong>Açıklama:</strong> Seçim/belirleme yapılırken CUÁL kullanılır. "Hangi şehir?" anlamında.
+                </div>
+            </div>
+        </div>
+        
+        <button class="submit-btn" onclick="submitTest()">
+            <i class="fas fa-check-circle"></i> Testi Tamamla ve Puanla
+        </button>
+        
+        <div class="results" id="results">
+            <h2>🎉 Test Sonuçları</h2>
+            <div class="results-detail">
+                Toplam Puan: <span id="finalScore">0</span>/100
+            </div>
+            <div class="results-detail">
+                Doğru Cevaplar: <span id="correctCount">0</span>/30
+            </div>
+            <div class="results-detail">
+                Yanlış Cevaplar: <span id="incorrectCount">0</span>/30
+            </div>
+            <div class="results-detail">
+                Başarı Oranı: <span id="percentage">0</span>%
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Timer
+        let timeLeft = 45 * 60;
+        let timerInterval;
+        let answers = {};
+        let testSubmitted = false;
+        
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                document.getElementById('timer').textContent = 
+                    `${minutes}:${seconds.toString().padStart(2, '0')}`;
+                
+                if (timeLeft === 300) {
+                    showWarning('⚠️ 5 dakika kaldı!');
+                }
+                if (timeLeft === 60) {
+                    showWarning('⚠️ 1 dakika kaldı!');
+                }
+                if (timeLeft === 0) {
+                    clearInterval(timerInterval);
+                    showWarning('⏰ Süre doldu! Test otomatik olarak puanlanıyor...');
+                    setTimeout(submitTest, 2000);
+                }
+            }, 1000);
+        }
+        
+        function showWarning(message) {
+            const warning = document.getElementById('warning');
+            warning.textContent = message;
+            warning.classList.add('show');
+            setTimeout(() => {
+                warning.classList.remove('show');
+            }, 5000);
+        }
+        
+        const answerKey = {
+            1: 'son', 2: 'es', 3: 'son', 4: 'es', 5: 'somos',
+            6: 'está', 7: 'están', 8: 'está', 9: 'estamos', 10: 'está',
+            11: 'hay', 12: 'hay', 13: 'hay', 14: 'Hay el estadio', 15: 'hay', 16: 'hay',
+            17: 'el', 18: 'las', 19: 'más', 20: 'del', 21: 'la',
+            22: 'muy', 23: 'mucho', 24: 'muchos', 25: 'mucho', 26: 'muy',
+            27: 'Qué', 28: 'Dónde', 29: 'Cuántos', 30: 'Cuál'
+        };
+        
+        // Handle option clicks - instant feedback
+        document.querySelectorAll('.option').forEach(option => {
+            option.addEventListener('click', function() {
+                if (testSubmitted) return;
+                
+                const question = this.closest('.question');
+                const questionNum = question.dataset.question;
+                const selectedAnswer = this.dataset.answer;
+                const correctAnswer = answerKey[questionNum];
+                const explanation = question.querySelector('.explanation');
+                
+                // Remove previous selections and feedback
+                question.querySelectorAll('.option').forEach(opt => {
+                    opt.classList.remove('selected', 'correct', 'incorrect');
+                });
+                explanation.classList.remove('show', 'correct-explanation', 'incorrect-explanation');
+                
+                // Mark as selected
+                this.classList.add('selected');
+                answers[questionNum] = selectedAnswer;
+                
+                // Instant feedback
+                if (selectedAnswer === correctAnswer) {
+                    this.classList.add('correct');
+                    explanation.classList.add('show', 'correct-explanation');
+                } else {
+                    this.classList.add('incorrect');
+                    // Also highlight the correct answer
+                    question.querySelectorAll('.option').forEach(opt => {
+                        if (opt.dataset.answer === correctAnswer) {
+                            opt.classList.add('correct');
+                        }
+                    });
+                    explanation.classList.add('show', 'incorrect-explanation');
+                }
+                
+                // Update score in real-time
+                updateScore();
+            });
+        });
+        
+        function updateScore() {
+            let correct = 0;
+            for (let i = 1; i <= 30; i++) {
+                if (answers[i] === answerKey[i]) {
+                    correct++;
+                }
+            }
+            const score = Math.round((correct / 30) * 100);
+            document.getElementById('score').textContent = score;
+        }
+        
+        function submitTest() {
+            if (testSubmitted) return;
+            testSubmitted = true;
+            clearInterval(timerInterval);
+            
+            let correct = 0;
+            let incorrect = 0;
+            
+            // Final check and show all explanations
+            for (let i = 1; i <= 30; i++) {
+                const question = document.querySelector(`[data-question="${i}"]`);
+                const userAnswer = answers[i];
+                const correctAnswer = answerKey[i];
+                const explanation = question.querySelector('.explanation');
+                
+                if (userAnswer === correctAnswer) {
+                    correct++;
+                } else {
+                    incorrect++;
+                    // Show correct answer if not answered
+                    if (!userAnswer) {
+                        question.querySelectorAll('.option').forEach(opt => {
+                            if (opt.dataset.answer === correctAnswer) {
+                                opt.classList.add('correct');
+                            }
+                        });
+                        explanation.classList.add('show', 'incorrect-explanation');
+                    }
+                }
+            }
+            
+            // Calculate final score
+            const totalScore = Math.round((correct / 30) * 100);
+            const percentage = Math.round((correct / 30) * 100);
+            
+            // Update results
+            document.getElementById('finalScore').textContent = totalScore;
+            document.getElementById('correctCount').textContent = correct;
+            document.getElementById('incorrectCount').textContent = incorrect;
+            document.getElementById('percentage').textContent = percentage;
+            document.getElementById('score').textContent = totalScore;
+            
+            // Show results
+            document.getElementById('results').classList.add('show');
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function resetTest() {
+            if (confirm('Testi sıfırlamak istediğinizden emin misiniz?')) {
+                location.reload();
+            }
+        }
+        
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.key === 'Enter') {
+                submitTest();
+            }
+            if (e.ctrlKey && e.key === 'r') {
+                e.preventDefault();
+                resetTest();
+            }
+        });
+        
+        // Start timer on load
+        startTimer();
+        
+        // Shuffle options on load
+        document.querySelectorAll('.question').forEach(question => {
+            const optionsContainer = question.querySelector('.options');
+            const options = Array.from(optionsContainer.children);
+            options.sort(() => Math.random() - 0.5);
+            options.forEach(option => optionsContainer.appendChild(option));
+        });
+    </script>
+</body>
+</html>
